@@ -28,8 +28,9 @@ hierarchy and all 138 Raven tables. `reconstruct` verifies the decoded samples
 of 2,556 syllables using zero-based, half-open integer frames. Add
 `--syllable-id ID` to select one or `--output-dir NEW_DIR` to export FLOAT WAVs.
 `export-raven` checks byte equality with the distributed annotations. Original
-Selection values and original Raven row identities are distinct. Unverified
-raw-MP3 offsets are never used as crop instructions.
+Selection values and original Raven row identities are distinct. Use local
+integer frames in the supplied analysis WAVs for exact syllable extraction.
+Crop offsets in the archived source MP3s remain unverified.
 
 ## Features and internal assessment
 
@@ -80,11 +81,13 @@ python -m sparrow_dataset.assessments.mp3_assessment \
   --output-dir ../../outputs/mp3-assessment --dry-run
 ```
 
-This validates eleven fixed WAV/MP3 pairs and their numerical references.
-Remove `--dry-run` to reproduce spectral measurements and compare every output
-field with the references. It preserves alignment, 2,400-frame edge removal,
-frequency bands, peaks, centroids and 90%-energy bandwidth. It never encodes a
-new MP3. The fixtures are not pre-encoding references for the released field MP3s.
+This checks the files and numerical references for eleven fixed WAV/MP3 pairs.
+The encoding test used ten field WAVs made with the study equipment, microphone
+and acquisition settings, plus one synthetic white-noise WAV. The paired MP3s
+are part of this separate test. Remove `--dry-run` to reproduce the spectral
+measurements from the supplied pairs and compare every output field with
+the references. The workflow uses the established alignment, 2,400-frame edge
+removal, frequency bands, peaks, centroids and 90%-energy bandwidth.
 
 ## Data preparation
 
@@ -97,8 +100,8 @@ and `mp3-assessment`. FFmpeg/ffprobe are needed for codec checks.
 Assembly uses additional accepted QC/review inputs described in
 [INPUTS.md](INPUTS.md), including sources excluded from the public subset.
 The public subset cannot recreate missing source recordings or human decisions.
-The working QC pool uses a score gate of >0.5; the released raw selection uses
-the declared >=0.7 policy and retains known-clock flags. Do not filter the
+The working QC pool uses a score gate of >0.5. Selection for the archived MP3
+release uses the declared >=0.7 policy and retains known-clock flags. Do not filter the
 already prepared public WAVs again.
 
 Run `python -m unittest discover -s tests -q` for regression checks. The tests

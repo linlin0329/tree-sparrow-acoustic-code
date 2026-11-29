@@ -171,8 +171,8 @@
     },
     {
       "name": "encoder_version.txt",
-      "size_bytes": 2024,
-      "sha256": "b907566da03b770c1f913bcd999f97dff1257114075f4f2172021d616224a733",
+      "size_bytes": 2053,
+      "sha256": "f185252d505357047db0c79eab06d81e1bd4d21e60e3b5f4ab1ad6b74720b869",
       "role": "measurement_reference"
     }
   ]

@@ -80,7 +80,7 @@
     {
       "path": "mp3_assessment/fixture_contract.json",
       "size_bytes": 5333,
-      "sha256": "6c610574374e9d7d29d22150015b434cb0d91f02670ac3c89f2a34af8a61b2d8"
+      "sha256": "030b09d9ae0b17d039b0221c31a2e74a47696062d4be69b941681a6ec5caab78"
     },
     {
       "path": "songiness/candidates_high_prob.list",

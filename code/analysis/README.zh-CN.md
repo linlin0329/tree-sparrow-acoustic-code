@@ -17,14 +17,17 @@ sparrow-data assessment inspect
 示例假设 `data/` 与 `code/` 同级；数据位于其他位置时更换路径。
 工具核对七表、源身份、27个family／41个叶类别和138份Raven表；按整数帧验证
 2,556音节的精确重切。`reconstruct` 可用 `--syllable-id` 选单条，增加新
-`--output-dir` 导出FLOAT WAV。Raven原行号不是Selection序号，未核实的原MP3偏移不能代替裁剪坐标。
+`--output-dir` 导出FLOAT WAV。Raven原行号与Selection序号含义不同。
+精确重切使用分析WAV中的局部整数帧，归档来源MP3中的裁剪偏移未核实。
 
 主要功能：
 
 - `features`：声学参数、105维特征或log-mel；默认输出计划，`--run`才计算。
 - `assessment taxonomy/songiness`：使用匹配数值输入运行内部标签评估和鸣唱排序；默认输出计划。
 - `python -m sparrow_dataset.cluster ... --dry-run`：检查UMAP/HDBSCAN参数和2,893行输入；去掉`--dry-run`才聚类。
-- `python -m sparrow_dataset.assessments.mp3_assessment ... --dry-run`：核对11组固定WAV/MP3及参考结果；去掉`--dry-run`复算频谱测量，不重新编码MP3。
+- `python -m sparrow_dataset.assessments.mp3_assessment ... --dry-run`：核对11组固定WAV/MP3及参考结果。
+  编码试验使用以研究所用设备、麦克风和采集设置获得的10段野外WAV及1段合成白噪声。
+  配对MP3用于这项独立试验。去掉`--dry-run`后，直接从已提供的配对文件复算频谱测量。
 - `process`／`stage-help`：库存、QC、Raven规范化、数据装配与录音级特征。装配所需额外输入见 [INPUTS.md](INPUTS.md)。
 
 计算均使用新输出目录。标签评估输入边界与公开边界的对应关系见

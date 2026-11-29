@@ -1,12 +1,12 @@
 # Eurasian tree sparrow dataset code
 
-Version **1.0.1** provides recording acquisition, data processing and figure
+Version **1.0.2** provides recording acquisition, data processing and figure
 reproduction for the Eurasian tree sparrow acoustic dataset. Use it with data
-package version **1.0.1**. Both packages may be unpacked together as `data/` and `code/`;
+package version **1.0.2**. Both packages may be unpacked together as `data/` and `code/`;
 all data locations can also be set explicitly. The public tables use
 `data_version=1.0.0` and `label_version=1.0.0`.
 
-Archived releases: [data](https://doi.org/10.5281/zenodo.24574395) and [code](https://doi.org/10.5281/zenodo.24574396).
+Archived releases: [data](https://doi.org/10.5281/zenodo.24647454) and [code](https://doi.org/10.5281/zenodo.24647455).
 Links beginning with `../data/` refer to a local data package unpacked
 beside `code/`; use the data DOI above when browsing this repository online.
 
@@ -28,10 +28,11 @@ sparrow-data export-raven --package /path/to/data --output-dir /path/to/new-rave
 sparrow-data assessment inspect
 ```
 
-The 138 analysis WAVs support exact integer-frame extraction of 2,556 syllables.
-They originate from 116 recordings within the 581-record confirmed-song index
-and the 64,811-record archived MP3 collection. Exact extraction coordinates in source
-MP3s are not supplied; use the analysis WAVs and their metadata.
+We manually cropped 138 excerpts from 116 archived MP3s and exported them to
+WAV for analysis preparation. The 116 source MP3s are part of the 581-record
+confirmed-song index within the 64,811-record archive. Use the prepared analysis
+WAVs and their integer-frame metadata to extract the 2,556 syllables exactly.
+Crop offsets in the archived source MP3s remain unverified.
 
 Acquisition, analysis and GIS/figure environments are separate. Each component
 describes its dependencies and input/output paths. Run dry-run/plan options
@@ -82,3 +83,7 @@ locator source and licence, and updates Figures 1, 3 and 6. Waveforms, annotatio
 coordinates, labels, analysis inputs and assessment results are unchanged. The
 scientific data and label identifiers remain 1.0.0; the unchanged analysis
 component retains its implementation version.
+
+## Maintenance release 1.0.2
+
+Corrects the byte count and SHA-256 recorded for encoder_version.txt in the fixed MP3 assessment fixture contract and aligns the bilingual acquisition and reuse guides with the data package. The assessment fixtures, code that computes the measurements, and reference results are unchanged.

@@ -2,10 +2,10 @@
 
 [中文说明](README.zh-CN.md)
 
-This component captures 30-second recordings, runs a fixed BirdNET model and
-retains qualifying recordings as complete MP3 files with their detection CSVs
-and analysis receipts. A single qualifying detection retains the whole
-recording; it does not produce a three-second excerpt.
+This component captures 30-second mono PCM16 WAVs at 48 kHz and runs a fixed
+BirdNET model on three-second windows with 1.5 seconds of overlap by default.
+A qualifying detection triggers 320 kbit/s MP3 encoding and archival of the
+full 30-second recording with its detection CSV and analysis receipt.
 
 | Module | Function |
 | --- | --- |

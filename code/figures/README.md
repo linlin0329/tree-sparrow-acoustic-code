@@ -92,6 +92,6 @@ labels; the numerical source data and input checks specify each example.
 
 Figure 6 uses the selected S08 main form and variant. The arrow in panel b identifies the short terminal sound; it does not define an acoustic boundary. The selected syllables, spectrogram arrays, time and frequency ranges, and relative-power scale are unchanged.
 
-This component is distributed with code package 1.0.1 and the recommended data
-distribution 1.0.1. Scientific waveform/coordinate and label identifiers remain
+This component is distributed with code package 1.0.2 and the recommended data
+distribution 1.0.2. Scientific waveform/coordinate and label identifiers remain
 1.0.0.
